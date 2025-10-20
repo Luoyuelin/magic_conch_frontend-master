@@ -23,26 +23,61 @@
           </el-tag>
         </div>
       </div>
+
+
       <div class="quick-nav">
         <h4>快速导航</h4>
         <ul class="nav-list">
           <li @click="scrollToSection('basic-info')" :class="{ active: activeSection === 'basic-info' }">
-            基本信息
+            基础信息
           </li>
-          <li @click="scrollToSection('surgery-info')" :class="{ active: activeSection === 'surgery-info' }">
-            手术信息
+          <li @click="scrollToSection('cardiovascular')" :class="{ active: activeSection === 'cardiovascular' }">
+            循环系统
           </li>
-          <li @click="scrollToSection('medical-history')" :class="{ active: activeSection === 'medical-history' }">
-            既往史
+          <li @click="scrollToSection('respiratory')" :class="{ active: activeSection === 'respiratory' }">
+            呼吸系统
           </li>
-          <li @click="scrollToSection('preoperative-checks')" :class="{ active: activeSection === 'preoperative-checks' }">
-            术前检查
+          <li @click="scrollToSection('neuromuscular')" :class="{ active: activeSection === 'neuromuscular' }">
+            神经肌肉系统
           </li>
-          <li @click="scrollToSection('risk-assessment')" :class="{ active: activeSection === 'risk-assessment' }">
-            风险评估
+          <li @click="scrollToSection('endocrine')" :class="{ active: activeSection === 'endocrine' }">
+            内分泌代谢
           </li>
-          <li @click="scrollToSection('preoperative-prep')" :class="{ active: activeSection === 'preoperative-prep' }">
-            术前准备
+          <li @click="scrollToSection('hepatic-renal')" :class="{ active: activeSection === 'hepatic-renal' }">
+            肝肾功能
+          </li>
+          <li @click="scrollToSection('digestive')" :class="{ active: activeSection === 'digestive' }">
+            消化系统
+          </li>
+          <li @click="scrollToSection('hematologic')" :class="{ active: activeSection === 'hematologic' }">
+            血液系统
+          </li>
+          <li @click="scrollToSection('immune')" :class="{ active: activeSection === 'immune' }">
+            免疫系统
+          </li>
+          <li @click="scrollToSection('airway')" :class="{ active: activeSection === 'airway' }">
+            气道评估
+          </li>
+          <li @click="scrollToSection('anesthesia-history')" :class="{ active: activeSection === 'anesthesia-history' }">
+            既往麻醉史
+          </li>
+          <li @click="scrollToSection('medication-history')" :class="{ active: activeSection === 'medication-history' }">
+            特殊用药史
+          </li>
+          <li @click="scrollToSection('overall-assessment')" :class="{ active: activeSection === 'overall-assessment' }">
+            整体评估
+          </li>
+          <li @click="scrollToSection('other-needs')" :class="{ active: activeSection === 'other-needs' }">
+            其他需要
+          </li>
+          <li @click="scrollToSection('lab-tests')" :class="{ active: activeSection === 'lab-tests' }">
+            实验室检查
+          </li>
+          <li @click="scrollToSection('pre-transfusion')" :class="{ active: activeSection === 'pre-transfusion' }">
+            输血前检查
+          </li>
+          <li @click="scrollToSection('ai-assessment-section')" :class="{ active: activeSection === 'ai-assessment-section' }">
+            AI智能评估
           </li>
         </ul>
       </div>
@@ -63,182 +98,467 @@
         </div>
 
         <div class="record-content" ref="recordContentRef">
-          <!-- 基本信息 -->
+          <!-- 基础信息 -->
           <div id="basic-info" class="record-section">
-            <h3 class="section-title">一、基本信息</h3>
-            <div class="info-table">
-              <table>
-                <tr>
-                  <td class="label">姓名:</td>
-                  <td class="value">{{ patient.name }}</td>
-                  <td class="label">年龄:</td>
-                  <td class="value">{{ patient.age }}岁</td>
-                  <td class="label">性别:</td>
-                  <td class="value">{{ patient.gender }}</td>
-                </tr>
-                <tr>
-                  <td class="label">床号:</td>
-                  <td class="value">{{ patient.bedNumber }}</td>
-                  <td class="label">联系电话:</td>
-                  <td class="value">{{ patient.phone || '未填写' }}</td>
-                  <td class="label">紧急联系人:</td>
-                  <td class="value">{{ patient.emergencyContact || '未填写' }}</td>
-                </tr>
-              </table>
-            </div>
-          </div>
-
-          <!-- 手术信息 -->
-          <div id="surgery-info" class="record-section">
-            <h3 class="section-title">二、手术信息</h3>
-            <div class="info-table">
-              <table>
-                <tr>
-                  <td class="label">手术类型:</td>
-                  <td class="value">{{ patient.surgeryType }}</td>
-                  <td class="label">手术日期:</td>
-                  <td class="value">{{ patient.surgeryDate }}</td>
-                  <td class="label">手术医生:</td>
-                  <td class="value">{{ patient.surgeon }}</td>
-                </tr>
-                <tr>
-                  <td class="label">预计时长:</td>
-                  <td class="value">{{ patient.duration }} 小时</td>
-                  <td class="label">手术室:</td>
-                  <td class="value">{{ patient.room || '待分配' }}</td>
-                  <td class="label">麻醉方式:</td>
-                  <td class="value">{{ patient.anesthesiaType || '待确定' }}</td>
-                </tr>
-              </table>
-            </div>
-          </div>
-
-          <!-- 既往史 -->
-          <div id="medical-history" class="record-section">
-            <h3 class="section-title">三、既往史</h3>
-            <div class="medical-history-content">
-              <div v-if="patient.medicalHistory.length === 0" class="no-history">
-                无既往史记录
+            <h3 class="section-title">一、基础信息</h3>
+            <div class="assessment-form">
+              <div class="form-group">
+                <label>姓名:</label>
+                <el-input v-model="assessmentData.basicInfo.name" placeholder="请输入姓名" size="small"></el-input>
               </div>
-              <div v-else class="history-list">
-                <div class="history-item" v-for="condition in patient.medicalHistory" :key="condition">
-                  <span class="bullet">•</span>
-                  {{ condition }}
-                </div>
+              <div class="form-group">
+                <label>年龄:</label>
+                <el-input v-model="assessmentData.basicInfo.age" placeholder="请输入年龄" size="small"></el-input>
+              </div>
+              <div class="form-group">
+                <label>性别:</label>
+                <el-radio-group v-model="assessmentData.basicInfo.gender">
+                  <el-radio label="男">男</el-radio>
+                  <el-radio label="女">女</el-radio>
+                </el-radio-group>
+              </div>
+              <div class="form-group">
+                <label>体重(kg):</label>
+                <el-input v-model="assessmentData.basicInfo.weight" placeholder="请输入体重" size="small"></el-input>
+              </div>
+              <div class="form-group">
+                <label>身高(cm):</label>
+                <el-input v-model="assessmentData.basicInfo.height" placeholder="请输入身高" size="small"></el-input>
               </div>
             </div>
           </div>
 
-          <!-- 术前检查 -->
-          <div id="preoperative-checks" class="record-section">
-            <h3 class="section-title">四、术前检查</h3>
-            <div class="checks-content">
-              <div class="check-item" v-for="check in preoperativeChecks" :key="check.id">
-                <div class="check-box">
-                  <el-checkbox v-model="check.completed" :disabled="!check.required" size="large">
-                    {{ check.name }}
-                  </el-checkbox>
-                </div>
-                <div class="check-status">
-                  <span :class="{ completed: check.completed, pending: !check.completed }">
-                    {{ check.completed ? '✓ 已完成' : '○ 待完成' }}
-                  </span>
-                </div>
+          <!-- 循环系统 -->
+          <div id="cardiovascular" class="record-section">
+            <h3 class="section-title">二、循环系统</h3>
+            <div class="assessment-form">
+              <div class="form-group">
+                <label>心率(次/分):</label>
+                <el-input v-model="assessmentData.cardiovascular.heartRate" placeholder="请输入心率" size="small"></el-input>
+              </div>
+              <div class="form-group">
+                <label>血压(mmHg):</label>
+                <el-input v-model="assessmentData.cardiovascular.bloodPressure" placeholder="请输入血压" size="small"></el-input>
+              </div>
+              <div class="form-group">
+                <label>心律:</label>
+                <el-radio-group v-model="assessmentData.cardiovascular.heartRhythm">
+                  <el-radio label="规律">规律</el-radio>
+                  <el-radio label="不规律">不规律</el-radio>
+                </el-radio-group>
+              </div>
+              <div class="form-group">
+                <label>心功能分级(NYHA):</label>
+                <el-select v-model="assessmentData.cardiovascular.nyhaClass" placeholder="请选择" size="small">
+                  <el-option label="I级" value="I"></el-option>
+                  <el-option label="II级" value="II"></el-option>
+                  <el-option label="III级" value="III"></el-option>
+                  <el-option label="IV级" value="IV"></el-option>
+                </el-select>
+              </div>
+              <div class="form-group">
+                <label>备注:</label>
+                <el-input v-model="assessmentData.cardiovascular.notes" type="textarea" placeholder="请输入备注" size="small"></el-input>
               </div>
             </div>
           </div>
 
-          <!-- 风险评估 -->
-          <div id="risk-assessment" class="record-section">
-            <h3 class="section-title">五、风险评估</h3>
-            <div class="risk-content">
-              <div class="risk-level-row">
-                <label>麻醉风险等级:</label>
-                <el-tag :type="getRiskType(patient.riskLevel)" size="large">
-                  {{ getRiskText(patient.riskLevel) }}
-                </el-tag>
+          <!-- 呼吸系统 -->
+          <div id="respiratory" class="record-section">
+            <h3 class="section-title">三、呼吸系统</h3>
+            <div class="assessment-form">
+              <div class="form-group">
+                <label>呼吸频率(次/分):</label>
+                <el-input v-model="assessmentData.respiratory.respiratoryRate" placeholder="请输入呼吸频率" size="small"></el-input>
               </div>
-              <div class="risk-factors-row">
-                <label>风险因素:</label>
-                <div class="factors-display">
-                  <span v-for="factor in patient.riskFactors" :key="factor" class="factor-chip">
-                    {{ factor }}
-                  </span>
-                </div>
+              <div class="form-group">
+                <label>SpO2(%):</label>
+                <el-input v-model="assessmentData.respiratory.spo2" placeholder="请输入血氧饱和度" size="small"></el-input>
               </div>
-              <div class="assessment-notes-row">
-                <label>评估备注:</label>
-                <div class="notes-content">
-                  {{ patient.assessmentNotes || '暂无备注' }}
-                </div>
+              <div class="form-group">
+                <label>呼吸音:</label>
+                <el-radio-group v-model="assessmentData.respiratory.breathSounds">
+                  <el-radio label="清晰">清晰</el-radio>
+                  <el-radio label="异常">异常</el-radio>
+                </el-radio-group>
+              </div>
+              <div class="form-group">
+                <label>备注:</label>
+                <el-input v-model="assessmentData.respiratory.notes" type="textarea" placeholder="请输入备注" size="small"></el-input>
+              </div>
+            </div>
+          </div>
+
+          <!-- 神经肌肉系统 -->
+          <div id="neuromuscular" class="record-section">
+            <h3 class="section-title">四、神经肌肉系统</h3>
+            <div class="assessment-form">
+              <div class="form-group">
+                <label>意识状态:</label>
+                <el-radio-group v-model="assessmentData.neuromuscular.consciousness">
+                  <el-radio label="清醒">清醒</el-radio>
+                  <el-radio label="嗜睡">嗜睡</el-radio>
+                  <el-radio label="昏迷">昏迷</el-radio>
+                </el-radio-group>
+              </div>
+              <div class="form-group">
+                <label>肌力:</label>
+                <el-select v-model="assessmentData.neuromuscular.muscleStrength" placeholder="请选择" size="small">
+                  <el-option label="正常" value="normal"></el-option>
+                  <el-option label="减弱" value="weakened"></el-option>
+                  <el-option label="瘫痪" value="paralyzed"></el-option>
+                </el-select>
+              </div>
+              <div class="form-group">
+                <label>反射:</label>
+                <el-radio-group v-model="assessmentData.neuromuscular.reflexes">
+                  <el-radio label="正常">正常</el-radio>
+                  <el-radio label="异常">异常</el-radio>
+                </el-radio-group>
+              </div>
+              <div class="form-group">
+                <label>备注:</label>
+                <el-input v-model="assessmentData.neuromuscular.notes" type="textarea" placeholder="请输入备注" size="small"></el-input>
+              </div>
+            </div>
+          </div>
+
+          <!-- 内分泌代谢 -->
+          <div id="endocrine" class="record-section">
+            <h3 class="section-title">五、内分泌代谢</h3>
+            <div class="assessment-form">
+              <div class="form-group">
+                <label>血糖(mmol/L):</label>
+                <el-input v-model="assessmentData.endocrine.bloodGlucose" placeholder="请输入血糖" size="small"></el-input>
+              </div>
+              <div class="form-group">
+                <label>甲状腺功能:</label>
+                <el-radio-group v-model="assessmentData.endocrine.thyroidFunction">
+                  <el-radio label="正常">正常</el-radio>
+                  <el-radio label="异常">异常</el-radio>
+                </el-radio-group>
+              </div>
+              <div class="form-group">
+                <label>备注:</label>
+                <el-input v-model="assessmentData.endocrine.notes" type="textarea" placeholder="请输入备注" size="small"></el-input>
+              </div>
+            </div>
+          </div>
+
+          <!-- 肝肾功能 -->
+          <div id="hepatic-renal" class="record-section">
+            <h3 class="section-title">六、肝肾功能</h3>
+            <div class="assessment-form">
+              <div class="form-group">
+                <label>ALT(U/L):</label>
+                <el-input v-model="assessmentData.hepaticRenal.alt" placeholder="请输入ALT" size="small"></el-input>
+              </div>
+              <div class="form-group">
+                <label>AST(U/L):</label>
+                <el-input v-model="assessmentData.hepaticRenal.ast" placeholder="请输入AST" size="small"></el-input>
+              </div>
+              <div class="form-group">
+                <label>Cr(μmol/L):</label>
+                <el-input v-model="assessmentData.hepaticRenal.creatinine" placeholder="请输入肌酐" size="small"></el-input>
+              </div>
+              <div class="form-group">
+                <label>BUN(mmol/L):</label>
+                <el-input v-model="assessmentData.hepaticRenal.bun" placeholder="请输入尿素氮" size="small"></el-input>
+              </div>
+              <div class="form-group">
+                <label>备注:</label>
+                <el-input v-model="assessmentData.hepaticRenal.notes" type="textarea" placeholder="请输入备注" size="small"></el-input>
+              </div>
+            </div>
+          </div>
+
+          <!-- 消化系统 -->
+          <div id="digestive" class="record-section">
+            <h3 class="section-title">七、消化系统</h3>
+            <div class="assessment-form">
+              <div class="form-group">
+                <label>腹部体征:</label>
+                <el-radio-group v-model="assessmentData.digestive.abdominalSigns">
+                  <el-radio label="正常">正常</el-radio>
+                  <el-radio label="异常">异常</el-radio>
+                </el-radio-group>
+              </div>
+              <div class="form-group">
+                <label>备注:</label>
+                <el-input v-model="assessmentData.digestive.notes" type="textarea" placeholder="请输入备注" size="small"></el-input>
+              </div>
+            </div>
+          </div>
+
+          <!-- 血液系统 -->
+          <div id="hematologic" class="record-section">
+            <h3 class="section-title">八、血液系统</h3>
+            <div class="assessment-form">
+              <div class="form-group">
+                <label>Hb(g/L):</label>
+                <el-input v-model="assessmentData.hematologic.hb" placeholder="请输入血红蛋白" size="small"></el-input>
+              </div>
+              <div class="form-group">
+                <label>PLT(×10^9/L):</label>
+                <el-input v-model="assessmentData.hematologic.plt" placeholder="请输入血小板" size="small"></el-input>
+              </div>
+              <div class="form-group">
+                <label>PT(s):</label>
+                <el-input v-model="assessmentData.hematologic.pt" placeholder="请输入凝血酶原时间" size="small"></el-input>
+              </div>
+              <div class="form-group">
+                <label>APTT(s):</label>
+                <el-input v-model="assessmentData.hematologic.aptt" placeholder="请输入活化部分凝血活酶时间" size="small"></el-input>
+              </div>
+              <div class="form-group">
+                <label>备注:</label>
+                <el-input v-model="assessmentData.hematologic.notes" type="textarea" placeholder="请输入备注" size="small"></el-input>
+              </div>
+            </div>
+          </div>
+
+          <!-- 免疫系统 -->
+          <div id="immune" class="record-section">
+            <h3 class="section-title">九、免疫系统</h3>
+            <div class="assessment-form">
+              <div class="form-group">
+                <label>过敏史:</label>
+                <el-input v-model="assessmentData.immune.allergyHistory" type="textarea" placeholder="请输入过敏史" size="small"></el-input>
+              </div>
+              <div class="form-group">
+                <label>备注:</label>
+                <el-input v-model="assessmentData.immune.notes" type="textarea" placeholder="请输入备注" size="small"></el-input>
+              </div>
+            </div>
+          </div>
+
+          <!-- 气道评估 -->
+          <div id="airway" class="record-section">
+            <h3 class="section-title">十、气道评估</h3>
+            <div class="assessment-form">
+              <div class="form-group">
+                <label>Mallampati分级:</label>
+                <el-select v-model="assessmentData.airway.mallampati" placeholder="请选择" size="small">
+                  <el-option label="I级" value="I"></el-option>
+                  <el-option label="II级" value="II"></el-option>
+                  <el-option label="III级" value="III"></el-option>
+                  <el-option label="IV级" value="IV"></el-option>
+                </el-select>
+              </div>
+              <div class="form-group">
+                <label> thyromental距离(cm):</label>
+                <el-input v-model="assessmentData.airway.thyromentalDistance" placeholder="请输入距离" size="small"></el-input>
+              </div>
+              <div class="form-group">
+                <label>颈部活动度:</label>
+                <el-radio-group v-model="assessmentData.airway.neckMobility">
+                  <el-radio label="良好">良好</el-radio>
+                  <el-radio label="受限">受限</el-radio>
+                </el-radio-group>
+              </div>
+              <div class="form-group">
+                <label>备注:</label>
+                <el-input v-model="assessmentData.airway.notes" type="textarea" placeholder="请输入备注" size="small"></el-input>
+              </div>
+            </div>
+          </div>
+
+          <!-- 既往麻醉史 -->
+          <div id="anesthesia-history" class="record-section">
+            <h3 class="section-title">十一、既往麻醉史</h3>
+            <div class="assessment-form">
+              <div class="form-group">
+                <label>麻醉史:</label>
+                <el-input v-model="assessmentData.anesthesiaHistory.history" type="textarea" placeholder="请输入既往麻醉史" size="small"></el-input>
+              </div>
+              <div class="form-group">
+                <label>不良反应:</label>
+                <el-input v-model="assessmentData.anesthesiaHistory.adverseReactions" type="textarea" placeholder="请输入不良反应" size="small"></el-input>
+              </div>
+              <div class="form-group">
+                <label>备注:</label>
+                <el-input v-model="assessmentData.anesthesiaHistory.notes" type="textarea" placeholder="请输入备注" size="small"></el-input>
+              </div>
+            </div>
+          </div>
+
+          <!-- 特殊用药史 -->
+          <div id="medication-history" class="record-section">
+            <h3 class="section-title">十二、特殊用药史</h3>
+            <div class="assessment-form">
+              <div class="form-group">
+                <label>特殊用药:</label>
+                <el-input v-model="assessmentData.medicationHistory.specialMedications" type="textarea" placeholder="请输入特殊用药史" size="small"></el-input>
+              </div>
+              <div class="form-group">
+                <label>备注:</label>
+                <el-input v-model="assessmentData.medicationHistory.notes" type="textarea" placeholder="请输入备注" size="small"></el-input>
+              </div>
+            </div>
+          </div>
+
+          <!-- 整体评估 -->
+          <div id="overall-assessment" class="record-section">
+            <h3 class="section-title">十三、整体评估</h3>
+            <div class="assessment-form">
+              <div class="form-group">
+                <label>ASA分级:</label>
+                <el-select v-model="assessmentData.overallAssessment.asaClass" placeholder="请选择" size="small">
+                  <el-option label="I级" value="I"></el-option>
+                  <el-option label="II级" value="II"></el-option>
+                  <el-option label="III级" value="III"></el-option>
+                  <el-option label="IV级" value="IV"></el-option>
+                  <el-option label="V级" value="V"></el-option>
+                  <el-option label="VI级" value="VI"></el-option>
+                </el-select>
+              </div>
+              <div class="form-group">
+                <label>评估结论:</label>
+                <el-input v-model="assessmentData.overallAssessment.conclusion" type="textarea" placeholder="请输入评估结论" size="small"></el-input>
+              </div>
+              <div class="form-group">
+                <label>麻醉建议:</label>
+                <el-input v-model="assessmentData.overallAssessment.anesthesiaRecommendation" type="textarea" placeholder="请输入麻醉建议" size="small"></el-input>
+              </div>
+            </div>
+          </div>
+
+          <!-- 其他需要 -->
+          <div id="other-needs" class="record-section">
+            <h3 class="section-title">十四、其他需要</h3>
+            <div class="assessment-form">
+              <div class="form-group">
+                <label>其他需要:</label>
+                <el-input v-model="assessmentData.otherNeeds.requirements" type="textarea" placeholder="请输入其他需要" size="small"></el-input>
+              </div>
+            </div>
+          </div>
+
+          <!-- 实验室检查 -->
+          <div id="lab-tests" class="record-section">
+            <h3 class="section-title">十五、实验室检查</h3>
+            <div class="assessment-form">
+              <div class="form-group">
+                <label>血常规:</label>
+                <el-input v-model="assessmentData.labTests.cbc" type="textarea" placeholder="请输入血常规结果" size="small"></el-input>
+              </div>
+              <div class="form-group">
+                <label>生化检查:</label>
+                <el-input v-model="assessmentData.labTests.biochemistry" type="textarea" placeholder="请输入生化检查结果" size="small"></el-input>
+              </div>
+              <div class="form-group">
+                <label>凝血功能:</label>
+                <el-input v-model="assessmentData.labTests.coagulation" type="textarea" placeholder="请输入凝血功能结果" size="small"></el-input>
+              </div>
+            </div>
+          </div>
+
+          <!-- 输血前检查 -->
+          <div id="pre-transfusion" class="record-section">
+            <h3 class="section-title">十六、输血前检查</h3>
+            <div class="assessment-form">
+              <div class="form-group">
+                <label>血型:</label>
+                <el-input v-model="assessmentData.preTransfusion.bloodType" placeholder="请输入血型" size="small"></el-input>
+              </div>
+              <div class="form-group">
+                <label>交叉配血:</label>
+                <el-input v-model="assessmentData.preTransfusion.crossMatch" type="textarea" placeholder="请输入交叉配血结果" size="small"></el-input>
+              </div>
+              <div class="form-group">
+                <label>抗体筛查:</label>
+                <el-input v-model="assessmentData.preTransfusion.antibodyScreening" type="textarea" placeholder="请输入抗体筛查结果" size="small"></el-input>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI智能评估 -->
+          <div id="ai-assessment-section" class="record-section">
+            <h3 class="section-title">十七、AI智能评估</h3>
+            <div class="ai-assessment-section">
+              <div class="ai-button-row">
+                <el-button
+                  type="primary"
+                  @click="runAIAnalysis"
+                  :loading="aiLoading"
+                  size="small">
+                  开始AI评估
+                </el-button>
+                <el-button
+                  type="warning"
+                  @click="runCardiovascularPrediction"
+                  :loading="cardiovascularLoading"
+                  size="small"
+                  style="margin-left: 10px;">
+                  术后主要心血管不良事件预测
+                </el-button>
               </div>
 
-              <!-- AI评估区域 -->
-              <div class="ai-assessment-section">
-                <div class="ai-button-row">
-                  <el-button
-                    v-if="!aiAssessmentResult"
-                    type="primary"
-                    @click="runAIAnalysis"
-                    :loading="aiLoading"
-                    size="small">
-                    AI智能评估
-                  </el-button>
-                </div>
-
-                <div v-if="aiAssessmentResult" class="ai-result-section">
-                  <h4>AI智能评估结果</h4>
-                  <div class="ai-result-content">
-                    <div class="ai-risk-level">
-                      <span>AI评估等级:</span>
-                      <el-tag :type="getRiskType(aiAssessmentResult.riskLevel)" size="small">
-                        {{ getRiskText(aiAssessmentResult.riskLevel) }}
+              <div v-if="aiAssessmentResult" class="ai-result-section">
+                <h4>AI智能评估结果</h4>
+                <div class="ai-result-content">
+                  <div class="ai-risk-level">
+                    <span>AI评估等级:</span>
+                    <el-tag :type="getRiskType(aiAssessmentResult.riskLevel)" size="small">
+                      {{ getRiskText(aiAssessmentResult.riskLevel) }}
+                    </el-tag>
+                  </div>
+                  <div class="ai-factors">
+                    <strong>识别风险因素:</strong>
+                    <ul>
+                      <li v-for="factor in aiAssessmentResult.riskFactors" :key="factor">{{ factor }}</li>
+                    </ul>
+                  </div>
+                  <div class="ai-recommendations">
+                    <strong>麻醉建议:</strong>
+                    <ul>
+                      <li v-for="rec in aiAssessmentResult.recommendations" :key="rec">{{ rec }}</li>
+                    </ul>
+                  </div>
+                  <div class="ai-cardiovascular">
+                    <strong>术后主要心血管不良事件预测:</strong>
+                    <div class="prediction-result">
+                      <span class="prediction-text">{{ aiAssessmentResult.cardiovascularPrediction }}</span>
+                      <el-tag :type="aiAssessmentResult.cardiovascularRisk === 'high' ? 'danger' : aiAssessmentResult.cardiovascularRisk === 'medium' ? 'warning' : 'success'" size="small">
+                        {{ aiAssessmentResult.cardiovascularRisk === 'high' ? '高风险' : aiAssessmentResult.cardiovascularRisk === 'medium' ? '中风险' : '低风险' }}
                       </el-tag>
                     </div>
-                    <div class="ai-factors">
-                      <strong>识别风险因素:</strong>
-                      <ul>
-                        <li v-for="factor in aiAssessmentResult.riskFactors" :key="factor">{{ factor }}</li>
-                      </ul>
-                    </div>
-                    <div class="ai-recommendations">
-                      <strong>麻醉建议:</strong>
-                      <ul>
-                        <li v-for="rec in aiAssessmentResult.recommendations" :key="rec">{{ rec }}</li>
-                      </ul>
-                    </div>
-                    <div class="ai-confidence">
-                      <strong>评估置信度:</strong>
-                      <el-progress
-                        :percentage="aiAssessmentResult.confidence"
-                        :color="getConfidenceColor(aiAssessmentResult.confidence)"
-                        :show-text="false"
-                        style="width: 200px;">
-                      </el-progress>
-                      <span class="confidence-text">{{ aiAssessmentResult.confidence }}%</span>
-                    </div>
+                  </div>
+                  <div class="ai-confidence">
+                    <strong>评估置信度:</strong>
+                    <el-progress
+                      :percentage="aiAssessmentResult.confidence"
+                      :color="getConfidenceColor(aiAssessmentResult.confidence)"
+                      :show-text="false"
+                      style="width: 200px;">
+                    </el-progress>
+                    <span class="confidence-text">{{ aiAssessmentResult.confidence }}%</span>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
 
-          <!-- 术前准备 -->
-          <div id="preoperative-prep" class="record-section">
-            <h3 class="section-title">六、术前准备</h3>
-            <div class="preparation-content">
-              <div class="prep-category" v-for="prep in preoperativePrep" :key="prep.id">
-                <div class="category-header">
-                  <h5>{{ prep.category }}</h5>
-                  <el-tag :type="prep.completed ? 'success' : 'warning'" size="small">
-                    {{ prep.completed ? '已完成' : '进行中' }}
-                  </el-tag>
+              <div v-if="cardiovascularResult" class="cardiovascular-result-section">
+                <h4>术后主要心血管不良事件预测结果</h4>
+                <div class="cardiovascular-result-content">
+                  <div class="cv-prediction">
+                    <strong>预测结果:</strong>
+                    <div class="prediction-result">
+                      <span class="prediction-text">{{ cardiovascularResult.prediction }}</span>
+                      <el-tag :type="cardiovascularResult.risk === 'high' ? 'danger' : cardiovascularResult.risk === 'medium' ? 'warning' : 'success'" size="small">
+                        {{ cardiovascularResult.risk === 'high' ? '高风险' : cardiovascularResult.risk === 'medium' ? '中风险' : '低风险' }}
+                      </el-tag>
+                    </div>
+                  </div>
+                  <div class="cv-details">
+                    <strong>详细说明:</strong>
+                    <p>基于患者年龄、既往史和手术类型等因素综合分析，预测术后30天内心血管不良事件的发生概率。</p>
+                    <ul>
+                      <li>高风险：建议术前优化治疗，术中加强监测</li>
+                      <li>中风险：建议加强术后监测和护理</li>
+                      <li>低风险：常规术后监测即可</li>
+                    </ul>
+                  </div>
                 </div>
-                <ul class="prep-steps">
-                  <li v-for="step in prep.steps" :key="step" :class="{ completed: step.completed }">
-                    {{ step.text }}
-                  </li>
-                </ul>
               </div>
             </div>
           </div>
@@ -294,11 +614,103 @@ const router = useRouter()
 // AI评估相关状态
 const aiLoading = ref(false)
 const aiAssessmentResult = ref(null)
+const cardiovascularLoading = ref(false)
+const cardiovascularResult = ref(null)
 
 // 导航相关状态
 const activeSection = ref('basic-info')
 const recordContentRef = ref(null)
 const currentDoctor = ref('张医生')
+
+// 评估数据
+const assessmentData = ref({
+  basicInfo: {
+    name: '',
+    age: '',
+    gender: '',
+    weight: '',
+    height: ''
+  },
+  cardiovascular: {
+    heartRate: '',
+    bloodPressure: '',
+    heartRhythm: '',
+    nyhaClass: '',
+    notes: ''
+  },
+  respiratory: {
+    respiratoryRate: '',
+    spo2: '',
+    breathSounds: '',
+    notes: ''
+  },
+  neuromuscular: {
+    consciousness: '',
+    muscleStrength: '',
+    reflexes: '',
+    notes: ''
+  },
+  endocrine: {
+    bloodGlucose: '',
+    thyroidFunction: '',
+    notes: ''
+  },
+  hepaticRenal: {
+    alt: '',
+    ast: '',
+    creatinine: '',
+    bun: '',
+    notes: ''
+  },
+  digestive: {
+    abdominalSigns: '',
+    notes: ''
+  },
+  hematologic: {
+    hb: '',
+    plt: '',
+    pt: '',
+    aptt: '',
+    notes: ''
+  },
+  immune: {
+    allergyHistory: '',
+    notes: ''
+  },
+  airway: {
+    mallampati: '',
+    thyromentalDistance: '',
+    neckMobility: '',
+    notes: ''
+  },
+  anesthesiaHistory: {
+    history: '',
+    adverseReactions: '',
+    notes: ''
+  },
+  medicationHistory: {
+    specialMedications: '',
+    notes: ''
+  },
+  overallAssessment: {
+    asaClass: '',
+    conclusion: '',
+    anesthesiaRecommendation: ''
+  },
+  otherNeeds: {
+    requirements: ''
+  },
+  labTests: {
+    cbc: '',
+    biochemistry: '',
+    coagulation: ''
+  },
+  preTransfusion: {
+    bloodType: '',
+    crossMatch: '',
+    antibodyScreening: ''
+  }
+})
 
 // 模拟患者数据（实际应用中应该从路由参数或API获取）
 const patient = ref({
@@ -520,12 +932,28 @@ const runAIAnalysis = async () => {
     confidence = Math.min(confidence + 5, 90)
   }
 
+  // 生成心血管不良事件预测
+  let cardiovascularPrediction = '术后30天内心血管不良事件发生概率较低'
+  let cardiovascularRisk = 'low'
+
+  if (patientInfo.medicalHistory.includes('高血压') || patientInfo.medicalHistory.includes('心脏病')) {
+    cardiovascularPrediction = '术后30天内心血管不良事件发生概率中等，建议加强监测'
+    cardiovascularRisk = 'medium'
+  }
+
+  if (patientInfo.age > 65 || patientInfo.medicalHistory.includes('高血压') && patientInfo.medicalHistory.includes('糖尿病')) {
+    cardiovascularPrediction = '术后30天内心血管不良事件发生概率较高，建议术前优化治疗'
+    cardiovascularRisk = 'high'
+  }
+
   // 模拟AI分析过程
   setTimeout(() => {
     aiAssessmentResult.value = {
       riskLevel,
       riskFactors,
       recommendations,
+      cardiovascularPrediction,
+      cardiovascularRisk,
       confidence
     }
 
@@ -546,6 +974,41 @@ const scrollToSection = (sectionId: string) => {
   if (element && recordContentRef.value) {
     element.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
+}
+
+const runCardiovascularPrediction = async () => {
+  cardiovascularLoading.value = true
+
+  // 基于患者信息生成心血管不良事件预测
+  const patientInfo = patient.value
+  let prediction = '术后30天内心血管不良事件发生概率较低'
+  let risk = 'low'
+
+  if (patientInfo.medicalHistory.includes('高血压') || patientInfo.medicalHistory.includes('心脏病')) {
+    prediction = '术后30天内心血管不良事件发生概率中等，建议加强监测'
+    risk = 'medium'
+  }
+
+  if (patientInfo.age > 65 || patientInfo.medicalHistory.includes('高血压') && patientInfo.medicalHistory.includes('糖尿病')) {
+    prediction = '术后30天内心血管不良事件发生概率较高，建议术前优化治疗'
+    risk = 'high'
+  }
+
+  // 模拟心血管预测过程
+  setTimeout(() => {
+    cardiovascularResult.value = {
+      prediction,
+      risk
+    }
+
+    cardiovascularLoading.value = false
+    ElMessage.success('心血管预测完成')
+  }, 1500)
+}
+
+const viewAIDetails = () => {
+  // 滚动到AI评估区域
+  scrollToSection('ai-assessment-section')
 }
 
 const editPatient = () => {
@@ -608,7 +1071,7 @@ onMounted(() => {
   display: flex;
   align-items: center;
   margin-bottom: 20px;
-  padding: 15px;
+  padding: 10px;
   background: #f8f9fa;
   border-radius: 8px;
   border: 1px solid #e9ecef;
@@ -643,6 +1106,54 @@ onMounted(() => {
   margin: 2px 0;
   color: #666;
   font-size: 14px;
+}
+
+/* AI评估面板样式 */
+.ai-assessment-panel {
+  margin-bottom: 20px;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+.ai-assessment-panel h4 {
+  margin: 0 0 15px 0;
+  color: #333;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.ai-assessment-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ai-result-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ai-risk-level,
+.ai-confidence {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ai-risk-level span:first-child,
+.ai-confidence span:first-child {
+  font-weight: bold;
+  color: #333;
+  font-size: 14px;
+}
+
+.confidence-score {
+  font-weight: bold;
+  color: #4CAF50;
+  font-size: 16px;
 }
 
 .quick-nav {
@@ -1047,6 +1558,32 @@ onMounted(() => {
 
 .record-footer p {
   margin: 5px 0;
+}
+
+/* 评估表单样式 */
+.assessment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.form-group label {
+  min-width: 120px;
+  font-weight: bold;
+  color: #333;
+  text-align: right;
+}
+
+.form-group .el-input,
+.form-group .el-select,
+.form-group .el-radio-group {
+  flex: 1;
 }
 
 /* 响应式设计 */

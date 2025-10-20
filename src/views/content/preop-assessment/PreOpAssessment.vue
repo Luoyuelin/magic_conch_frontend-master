@@ -34,65 +34,45 @@
         style="width: 100%"
         :header-cell-style="{ background: '#f5f5f5', color: '#333' }"
         :row-style="{ height: '45px' }"
-        size="small">
-        <el-table-column label="患者姓名" min-width="90" align="center">
+        size="small"
+        @selection-change="handleSelectionChange">
+        <el-table-column type="selection" width="55" align="center"></el-table-column>
+        <el-table-column label="编号" min-width="60" align="center">
+          <template #default="scope">
+            {{ scope.$index + 1 }}
+          </template>
+        </el-table-column>
+        <el-table-column prop="surgeryDate" label="日期" min-width="100" align="center"></el-table-column>
+        <el-table-column label="医疗单元" min-width="90" align="center">
+          <template #default="scope">
+            {{ getMedicalUnit(scope.row.bedNumber) }}
+          </template>
+        </el-table-column>
+        <el-table-column prop="bedNumber" label="床号" min-width="70" align="center"></el-table-column>
+        <el-table-column label="患者" min-width="80" align="center">
           <template #default="scope">
             <span class="patient-name" @click="viewPatientDetails(scope.row)">
               {{ scope.row.name }}
             </span>
           </template>
         </el-table-column>
-        <el-table-column label="基本信息" min-width="120" align="center">
+        <el-table-column label="手术间" min-width="80" align="center">
           <template #default="scope">
-            <div class="basic-info">
-              <div>{{ scope.row.age }}岁 {{ scope.row.gender }}</div>
-              <div class="bed-number">{{ scope.row.bedNumber }}</div>
-            </div>
+            {{ getOperatingRoom(scope.row) }}
           </template>
         </el-table-column>
-        <el-table-column prop="surgeryType" label="手术类型" min-width="110" align="center"></el-table-column>
-        <el-table-column prop="surgeryDate" label="手术日期" min-width="100" align="center"></el-table-column>
-        <el-table-column prop="surgeon" label="手术医生" min-width="90" align="center"></el-table-column>
-        <el-table-column label="既往史" min-width="130" align="center">
+        <el-table-column prop="surgeryType" label="拟实施手术" min-width="120" align="center"></el-table-column>
+        <el-table-column label="术前诊断" min-width="120" align="center">
           <template #default="scope">
-            <div class="medical-history">
-              <span v-for="condition in scope.row.medicalHistory.slice(0, 2)" :key="condition" class="history-tag">
-                {{ condition }}
-              </span>
-              <span v-if="scope.row.medicalHistory.length > 2" class="more-tag">+{{ scope.row.medicalHistory.length - 2 }}</span>
-            </div>
+            {{ getPreoperativeDiagnosis(scope.row) }}
           </template>
         </el-table-column>
-        <el-table-column label="风险等级" min-width="90" align="center">
-          <template #default="scope">
-            <el-tag :type="getRiskType(scope.row.riskLevel)" size="small">
-              {{ getRiskText(scope.row.riskLevel) }}
-            </el-tag>
-          </template>
-        </el-table-column>
+        <el-table-column prop="surgeon" label="主刀医生" min-width="90" align="center"></el-table-column>
         <el-table-column label="评估状态" min-width="90" align="center">
           <template #default="scope">
             <el-tag :type="getStatusType(scope.row.status)" size="small">
               {{ getStatusText(scope.row.status) }}
             </el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column label="操作" min-width="120" align="center">
-          <template #default="scope">
-            <el-button
-              v-if="scope.row.status === 'pending'"
-              type="primary"
-              size="mini"
-              @click="startAssessment(scope.row)">
-              开始评估
-            </el-button>
-            <el-button
-              v-if="scope.row.status === 'in-progress'"
-              type="success"
-              size="mini"
-              @click="completeAssessment(scope.row)">
-              完成评估
-            </el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -107,6 +87,7 @@ import { Search } from '@element-plus/icons-vue'
 
 const statusFilter = ref('all')
 const searchText = ref('')
+const selectedPatients = ref([])
 
 const patients = ref([
   {
@@ -272,6 +253,43 @@ const viewPatientDetails = (patient: any) => {
 
 const viewDetails = (patient: any) => {
   ElMessage.info(`查看患者 ${patient.name} 的详细信息`)
+}
+
+const handleSelectionChange = (selection: any[]) => {
+  selectedPatients.value = selection
+  console.log('选中的患者:', selection)
+}
+
+const getMedicalUnit = (bedNumber: string) => {
+  // 根据床号提取医疗单元
+  const unitMap: { [key: string]: string } = {
+    'A': '外科一区',
+    'B': '外科二区',
+    'C': '内科一区',
+    'D': '内科二区'
+  }
+  const unit = bedNumber.charAt(0)
+  return unitMap[unit] || '未知单元'
+}
+
+const getOperatingRoom = (patient: any) => {
+  // 根据手术类型分配手术间
+  const roomMap: { [key: string]: string } = {
+    '阑尾切除术': '手术室1',
+    '胆囊切除术': '手术室2',
+    '胃部手术': '手术室3',
+    '膝关节置换': '手术室4',
+    '前列腺手术': '手术室5'
+  }
+  return roomMap[patient.surgeryType] || '待分配'
+}
+
+const getPreoperativeDiagnosis = (patient: any) => {
+  // 根据既往史生成术前诊断
+  if (patient.medicalHistory && patient.medicalHistory.length > 0) {
+    return patient.medicalHistory.join('、')
+  }
+  return '无特殊既往史'
 }
 
 onMounted(() => {

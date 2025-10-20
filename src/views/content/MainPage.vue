@@ -31,18 +31,7 @@
             <el-icon><ChatDotSquare/></el-icon>
             <span>AI麻醉</span>
           </div>
-          <div class="nav-menu-item"
-               :class="{ 'active': currentComponent === 'EmptyPage2' }"
-               @click="selectComponent('EmptyPage2')">
-            <el-icon><Edit/></el-icon>
-            <span>是空</span>
-          </div>
-          <div class="nav-menu-item"
-               :class="{ 'active': currentComponent === 'EmptyPage3' }"
-               @click="selectComponent('EmptyPage3')">
-            <el-icon><User/></el-icon>
-            <span>页面</span>
-          </div>
+
         </el-menu>
         
         <!-- 底部图标部分保持不变 -->
@@ -109,12 +98,7 @@ const selectComponent = (component: string) => {
     case 'ChatPage':
       showComponent.value = ChatPage
       break
-    case 'EmptyPage2':
-      showComponent.value = EmptyPage  // 假设评估也使用 AIRecord 组件
-      break
-    case 'EmptyPage3':
-      showComponent.value = EmptyPage
-      break
+
   }
 }
 

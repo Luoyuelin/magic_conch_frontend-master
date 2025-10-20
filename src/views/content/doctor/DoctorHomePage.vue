@@ -26,54 +26,79 @@
     </div>
     <div class="content">
       <div class="section">
-        <h2>今日手术安排</h2>
-        <div class="surgeries">
-          <div class="surgery-card" v-for="surgery in surgeries" :key="surgery.id">
-            <div class="surgery-time">{{ surgery.time }}</div>
-            <div class="surgery-details">
-              <h4>{{ surgery.patient }}</h4>
-              <p>{{ surgery.procedure }}</p>
-              <p>手术室: {{ surgery.room }}</p>
-              <span class="status" :class="surgery.status">{{ surgery.statusText }}</span>
-            </div>
+        <div class="section-header">
+          <h2>今日手术安排</h2>
+          <button @click="surgeriesExpanded = !surgeriesExpanded" class="toggle-btn">
+            <i :class="surgeriesExpanded ? 'fas fa-chevron-up' : 'fas fa-chevron-down'"></i>
+          </button>
+        </div>
+        <div v-show="surgeriesExpanded" class="surgeries-table">
+          <div class="search-filters">
+            <el-date-picker
+              v-model="searchDate"
+              type="date"
+              placeholder="选择日期"
+              size="small"
+              @change="filterSurgeries"
+              style="width: 150px; margin-right: 15px;">
+            </el-date-picker>
+            <el-input
+              v-model="searchName"
+              placeholder="输入患者姓名"
+              size="small"
+              @input="filterSurgeries"
+              style="width: 200px;">
+              <template #prefix>
+                <el-icon><Search /></el-icon>
+              </template>
+            </el-input>
           </div>
+          <el-table
+            :data="surgeries"
+            style="width: 100%"
+            :header-cell-style="{ background: '#f5f5f5', color: '#333' }"
+            :row-style="{ height: '45px' }"
+            size="small">
+            <el-table-column prop="time" label="手术时间" min-width="100" align="center"></el-table-column>
+            <el-table-column prop="patient" label="患者姓名" min-width="100" align="center"></el-table-column>
+            <el-table-column prop="procedure" label="手术类型" min-width="120" align="center"></el-table-column>
+            <el-table-column prop="room" label="手术室" min-width="90" align="center"></el-table-column>
+            <el-table-column label="状态" min-width="90" align="center">
+              <template #default="scope">
+                <el-tag :type="getStatusType(scope.row.status)" size="small">
+                  {{ scope.row.statusText }}
+                </el-tag>
+              </template>
+            </el-table-column>
+          </el-table>
         </div>
       </div>
-      <div class="section">
-        <h2>术前评估</h2>
-        <div class="assessments">
-          <div class="assessment-card" v-for="assessment in assessments" :key="assessment.id">
-            <div class="assessment-info">
-              <h4>{{ assessment.patient }}</h4>
-              <p>{{ assessment.condition }}</p>
-              <p>评估时间: {{ assessment.time }}</p>
-            </div>
-            <div class="assessment-status">
-              <span class="priority" :class="assessment.priority">{{ assessment.priority }}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="section">
-        <h2>设备状态</h2>
-        <div class="equipment-grid">
-          <div class="equipment-item" v-for="equipment in equipment" :key="equipment.id">
-            <div class="equipment-icon">
-              <i :class="equipment.icon"></i>
-            </div>
-            <div class="equipment-info">
-              <h5>{{ equipment.name }}</h5>
-              <span class="status" :class="equipment.status">{{ equipment.status }}</span>
-            </div>
-          </div>
-        </div>
-      </div>
+
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue';
+
+const surgeriesExpanded = ref(true);
+const assessmentsExpanded = ref(true);
+const equipmentExpanded = ref(true);
+const searchDate = ref('');
+const searchName = ref('');
+
+const toggleAllSections = () => {
+  const allExpanded = surgeriesExpanded.value && assessmentsExpanded.value && equipmentExpanded.value;
+  if (allExpanded) {
+    surgeriesExpanded.value = false;
+    assessmentsExpanded.value = false;
+    equipmentExpanded.value = false;
+  } else {
+    surgeriesExpanded.value = true;
+    assessmentsExpanded.value = true;
+    equipmentExpanded.value = true;
+  }
+};
 
 const surgeries = ref([
   { id: 1, time: '08:30', patient: '李先生', procedure: '阑尾切除术', room: '手术室1', status: 'preparing', statusText: '准备中' },
@@ -96,13 +121,28 @@ const equipment = ref([
   { id: 5, name: '输液泵', icon: 'fas fa-syringe', status: 'normal' },
   { id: 6, name: '血气分析仪', icon: 'fas fa-flask', status: 'maintenance' },
 ]);
+
+const getStatusType = (status: string) => {
+  const typeMap = {
+    'preparing': 'warning',
+    'scheduled': 'primary',
+    'confirmed': 'success'
+  }
+  return typeMap[status as keyof typeof typeMap] || ''
+}
+
+const filterSurgeries = () => {
+  // 过滤逻辑可以在这里实现
+  // 目前数据是静态的，实际应用中可以根据searchDate和searchName过滤数据
+  console.log('过滤条件:', { date: searchDate.value, name: searchName.value })
+}
 </script>
 
 <style scoped>
 .doctor-home-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  background: #ffffff;
+  color: #333;
   padding: 20px;
 }
 
@@ -111,10 +151,10 @@ const equipment = ref([
   justify-content: space-between;
   align-items: center;
   margin-bottom: 30px;
-  background: rgba(255, 255, 255, 0.1);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   border-radius: 15px;
   padding: 20px;
-  backdrop-filter: blur(10px);
+  color: white;
 }
 
 .doctor-info {
@@ -165,23 +205,81 @@ const equipment = ref([
   font-weight: bold;
 }
 
+.global-controls {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.global-toggle-btn {
+  background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(0, 210, 255, 0.2);
+}
+
+.global-toggle-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(0, 210, 255, 0.5);
+}
+
 .content {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 20px;
 }
 
 .section {
-  background: rgba(255, 255, 255, 0.1);
+  background: linear-gradient(135deg,
+    rgba(0, 105, 224, 0.08),
+    rgba(0, 56, 148, 0.08)
+  );
   border-radius: 15px;
   padding: 20px;
-  backdrop-filter: blur(10px);
+  color: #333;
 }
 
-.section h2 {
-  margin-top: 0;
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   border-bottom: 1px solid rgba(255, 255, 255, 0.3);
   padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+.section-header h2 {
+  margin: 0;
+}
+
+.toggle-btn {
+  background: none;
+  border: none;
+  color: #333;
+  cursor: pointer;
+  font-size: 1.2em;
+  padding: 5px;
+  border-radius: 5px;
+  transition: background 0.3s;
+}
+
+.toggle-btn:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* 搜索过滤器样式 */
+.search-filters {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .appointments {

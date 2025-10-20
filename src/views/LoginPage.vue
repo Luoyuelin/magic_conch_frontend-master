@@ -27,6 +27,9 @@
           <button class="cancel" @click="showLogin = false">取消</button>
         </div>
         <p v-if="error" class="error">{{ error }}</p>
+        <p class="register-text">
+          <a href="#" @click.prevent="goToRegister">还没有账号？注册</a>
+        </p>
       </div>
     </div>
   </div>
@@ -59,6 +62,12 @@ const handleLogin = () => {
 
 const goToMainPage = () => {
   router.push('/main');
+};
+
+const goToRegister = () => {
+  // 这里可以跳转到注册页面，或者显示注册提示
+  console.log('跳转到注册页面');
+  // 例如: router.push('/register');
 };
 </script>
 
@@ -457,6 +466,13 @@ p {
   margin-top: 10px;
   color: #ff6b6b;
   font-size: 0.9em;
+}
+
+/* ✅ 注册文本 */
+.register-text {
+  margin-top: 10px;
+  font-size: 0.8em;
+  color: rgba(255, 255, 255, 0.7);
 }
 
 /* ✅ 动画效果 */

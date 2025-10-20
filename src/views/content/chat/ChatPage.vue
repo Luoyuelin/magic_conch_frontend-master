@@ -33,7 +33,12 @@
     <div class="chat-wrapper">
       <div class="chat-panel">
         <!-- 功能卡片区域 -->
-        <div class="function-cards">
+        <div class="cards-header">
+          <button class="toggle-cards-btn" @click="isCardsVisible = !isCardsVisible">
+            {{ isCardsVisible ? '隐藏功能卡片' : '显示功能卡片' }}
+          </button>
+        </div>
+        <div class="function-cards" v-show="isCardsVisible">
           <div class="card" @click="openPreopCheck">
             <div class="card-icon">
               <el-icon><DocumentChecked/></el-icon>
@@ -178,12 +183,6 @@ const historyList = ref([
   //   ]
   // },
   {
-    title: '这里都是前端写死的',
-  },
-  {
-    title: '因为后端还没接数据库',
-  },
-  {
     title: '大家要用的话自己改一下',
   }
 ]);
@@ -194,6 +193,7 @@ const isListening = ref(false);
 const chatMessagesRef = ref(null);
 const isRecording = ref(false);
 const isCollapsed = ref(false);
+const isCardsVisible = ref(true);
 let mediaRecorder = null;
 let audioChunks = [];
 const mediaStream = ref(null);
@@ -671,6 +671,30 @@ input::placeholder {
 .message .content audio {
   margin-top: 10px;
   width: 100%;
+}
+
+/* 卡片头部样式 */
+.cards-header {
+  text-align: left;
+  padding: 10px 10%;
+  background-color: transparent;
+}
+
+.toggle-cards-btn {
+  background: linear-gradient(90deg, #0069e0, #0052bc);
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 15px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 105, 224, 0.2);
+}
+
+.toggle-cards-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 105, 224, 0.3);
 }
 
 /* 功能卡片样式 */
